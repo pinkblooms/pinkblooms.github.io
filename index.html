@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blooms — California Collection</title>
+    
+    <!-- Typography: Cormorant Garamond for Editorial Headings, Montserrat for UI -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    
+    <style>
+      :root {
+        /* Palette: Warm Paper & Deep Ink */
+        --bg-paper: #F9F7F2;
+        --ink-main: #111111;
+        --ink-muted: #888888;
+        --border-light: #E8E4DB;
+        
+        /* Spacing */
+        --container-width: 1200px;
+        --gutter-huge: 8rem;
+        --gutter-large: 4rem;
+      }
+
+      /* Reset */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-paper);
+        color: var(--ink-main);
+        font-family: 'Montserrat', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      /* Header */
+      header {
+        padding: var(--gutter-huge) 2rem 3rem 2rem;
+        text-align: center;
+      }
+
+      h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 300;
+        font-size: clamp(3rem, 8vw, 5rem);
+        letter-spacing: -0.02em;
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--ink-main);
+        margin-bottom: 0.5rem;
+      }
+
+      .meta-tag {
+        display: block;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 1rem;
+      }
+
+      /* Layout */
+      main {
+        max-width: var(--container-width);
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* Gallery Grid: 2x2 on desktop, 1x4 on mobile */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: var(--gutter-large);
+        padding-bottom: var(--gutter-huge);
+        justify-content: center;
+      }
+
+      .gallery-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* The Frame: Tiny Rounded Corners */
+      .image-wrapper {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 1.5rem;
+        border-radius: 4px; /* The subtle frame look */
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      }
+
+      /* Aspect Ratio handling (Vertical Portrait) */
+      .image-wrapper::after {
+        content: '';
+        display: block;
+        padding-bottom: 125%; /* 4:5 Ratio */
+      }
+
+      .image-wrapper img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px; /* Match wrapper */
+        filter: grayscale(10%);
+        transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), filter 0.5s ease;
+      }
+
+      .gallery-item:hover .image-wrapper img {
+        transform: scale(1.03);
+        filter: grayscale(0%);
+      }
+
+      /* Typography within card */
+      .art-details {
+        text-align: left;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .art-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-size: 1.5rem;
+        font-weight: 400;
+        color: var(--ink-main);
+        margin-bottom: 0.5rem;
+      }
+
+      /* Subtitle styling specifically for longer descriptions */
+      .art-subtitle {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1rem;
+        font-style: italic;
+        color: var(--ink-muted);
+        line-height: 1.4;
+      }
+
+      /* Contact Section */
+      .contact-area {
+        padding: var(--gutter-huge) 0;
+        text-align: center;
+        border-top: 1px solid var(--border-light);
+        margin-top: 2rem;
+      }
+
+      .contact-label {
+        display: block;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        color: var(--ink-muted);
+      }
+
+      .contact-link {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--ink-main);
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .contact-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 1px;
+        background-color: var(--ink-main);
+        transition: width 0.4s ease, left 0.4s ease;
+      }
+
+      .contact-link:hover::after {
+        width: 100%;
+        left: 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        :root {
+          --gutter-huge: 4rem;
+          --gutter-large: 3rem;
+        }
+        
+        h1 {
+          font-size: 3rem;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <span class="meta-tag">Botanical Series — 2024</span>
+      <h1>California</h1>
+    </header>
+
+    <main>
+      <section class="gallery-grid">
+        
+        <!-- California #1 -->
+        <article class="gallery-item">
+          <div class="image-wrapper">
+            <!-- Direct Imgur link -->
+            <img src="https://i.imgur.com/Xe6HdYJ.jpg" alt="Wedding bouquet yellow" loading="lazy">
+          </div>
+          <div class="art-details">
+            <h2 class="art-title">California #1</h2>
+            <div class="art-subtitle">Wedding bouquet yellow. Bridal bouquet featuring bright yellow roses, white freesias, and yellow craspedia balls.</div>
+          </div>
+        </article>
+
+        <!-- California #2 -->
+        <article class="gallery-item">
+          <div class="image-wrapper">
+            <img src="https://i.imgur.com/JcIQO0G.jpg" alt="Dadofils" loading="lazy">
+          </div>
+          <div class="art-details">
+            <h2 class="art-title">California #2</h2>
+            <div class="art-subtitle">Dadofils</div>
+          </div>
+        </article>
+
+        <!-- California #3 -->
+        <article class="gallery-item">
+          <div class="image-wrapper">
+            <img src="https://i.imgur.com/zRQNoIM.jpg" alt="Pink dahlias arrangement" loading="lazy">
+          </div>
+          <div class="art-details">
+            <h2 class="art-title">California #3</h2>
+            <div class="art-subtitle">Pink dahlias, ruffled peach dahlias, and various fillers like snapdragons and celosia.</div>
+          </div>
+        </article>
+
+        <!-- California #4 -->
+        <article class="gallery-item">
+          <div class="image-wrapper">
+            <img src="https://i.imgur.com/sMMo5iU.jpg" alt="Dahlias and Zinnias" loading="lazy">
+          </div>
+          <div class="art-details">
+            <h2 class="art-title">California #4</h2>
+            <div class="art-subtitle">Dahlias, Snapdragon (Antirrhinum), Zinnias, Phlox</div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <footer class="contact-area">
+      <span class="contact-label">For private orders</span>
+      <a href="mailto:blooms@mailmasker.com" class="contact-link">Make an Inquiry</a>
+    </footer>
+
+  </body>
+</html>
